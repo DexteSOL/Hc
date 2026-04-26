@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-syne: "Syne", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --color-bg: #020408;
+  --color-surface: #0a1428;
+  --color-gold: #f0c040;
+  --color-gold-light: #ffdd80;
+  --color-cyan: #00e5ff;
+  --color-muted: #6b7a99;
+  --color-text-secondary: #b0bcd4;
+  --color-border: rgba(240, 192, 64, 0.15);
+  --color-border-subtle: rgba(255, 255, 255, 0.05);
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-[#f0f4ff] font-sans overflow-x-hidden antialiased;
+  }
+}
+
+.text-gradient-gold {
+  @apply bg-linear-to-br from-white via-gold-light to-gold bg-clip-text text-transparent;
+}
+
+.role-pill {
+  @apply px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-sm font-medium flex items-center gap-2 transition-all duration-300 hover:border-gold/30 hover:bg-white/10;
+}
+
+.metric-card {
+  @apply bg-surface/70 border border-gold/15 p-6 rounded-2xl transition-all duration-300 hover:border-gold/30 hover:-translate-y-1;
+}
+
+#canvas-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
